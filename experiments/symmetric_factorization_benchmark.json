@@ -1,0 +1,84 @@
+{
+  "experiment_name": "symmetric-factorization-benchmark",
+  "results_dir": "results/symmetric-factorization-benchmark",
+  "num_seeds": 3,
+  "init_seed_base": 1301,
+  "dataset": {
+    "kind": "symmetric_matrix_factorization",
+    "n": 96,
+    "d": 24,
+    "factor_rank": 1,
+    "rho": 4.0,
+    "sigma": 1.0,
+    "init_radius": 1.0,
+    "dataset_seed_base": 1401
+  },
+  "budget": {
+    "epochs_max": 80,
+    "eval_every": 96,
+    "tol_grad": 1e-6
+  },
+  "methods": [
+    {
+      "method": "serial_sgd",
+      "method_params": {
+        "batch_size": 16,
+        "alpha_grid": [
+          0.002,
+          0.004,
+          0.008,
+          0.016
+        ]
+      }
+    },
+    {
+      "method": "full_gradient_descent",
+      "method_params": {
+        "alpha_grid": [
+          0.002,
+          0.004,
+          0.008,
+          0.016
+        ]
+      }
+    },
+    {
+      "method": "fixed_step_iag",
+      "method_params": {
+        "alpha_grid": [
+          0.002,
+          0.004,
+          0.008,
+          0.016
+        ]
+      }
+    },
+    {
+      "method": "normalized_iag",
+      "method_params": {
+        "eta_norm_grid": [
+          0.002,
+          0.004,
+          0.008,
+          0.016
+        ],
+        "eps_norm": 1e-12
+      }
+    },
+    {
+      "method": "clipped_iag",
+      "method_params": {
+        "eta_cap_grid": [
+          0.01,
+          0.02
+        ],
+        "gamma_base_grid": [
+          0.05,
+          0.1
+        ],
+        "l1_hat": 1.0,
+        "eps_stop": 1e-12
+      }
+    }
+  ]
+}

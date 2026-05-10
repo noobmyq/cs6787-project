@@ -1,0 +1,53 @@
+{
+  "experiment_name": "symmetric-factorization-async-benchmark-v1-original",
+  "results_dir": "results/symmetric-factorization-async-benchmark-v1-original",
+  "num_seeds": 3,
+  "init_seed_base": 1501,
+  "dataset": {
+    "kind": "symmetric_matrix_factorization",
+    "n": 96,
+    "d": 24,
+    "factor_rank": 1,
+    "rho": 4.0,
+    "sigma": 1.0,
+    "init_radius": 1.0,
+    "dataset_seed_base": 1601
+  },
+  "budget": {
+    "epochs_max": 80,
+    "eval_every": 96,
+    "tol_grad": 1e-6
+  },
+  "sgd_alpha_grid": [
+    0.002,
+    0.004,
+    0.008,
+    0.016
+  ],
+  "async_iag_workers": [
+    2,
+    4
+  ],
+  "fixed_step_alpha_grid": [
+    0.001,
+    0.002,
+    0.004
+  ],
+  "normalized_eta_grid": [
+    0.001,
+    0.002,
+    0.004
+  ],
+  "clipped_eta_cap_grid": [
+    0.01,
+    0.02
+  ],
+  "clipped_gamma_base_grid": [
+    0.02,
+    0.05
+  ],
+  "l1_hat": 1.0,
+  "eps_stop": 1e-12,
+  "artificial_delay_sec": 0.0,
+  "profile_final_async_iag": false
+}
